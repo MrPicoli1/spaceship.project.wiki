@@ -226,3 +226,31 @@ Calculates the Repair on Entity creation
 
 * **UpdateLoginUserAsync**: Recives a UpdateLoginModel, verifies if the user exists and if not return null, map the Login and update the User Login, if the User has any notifications return the User, else updathe the User on the database and return the User
 ![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/596b109d-d8b6-4060-8b05-da663078f78b)
+
+# Spaceship.Gateway.Security (work in progress)
+
+# Spaceship.Gateway.Extensions
+
+## HttpClientExtensions
+* **GetList** Recives a Url and returns a IEnumerable of a generic Class
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/a63621e3-8e69-48fc-be95-94e652da26de)
+
+* **Get** Recives a URL and retuns a Generic Class
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/41a138eb-88b8-464d-b892-d2bf24bcb65f)
+
+* **Post** Recives a Url and a Generic object and sends it to specified Url, i could return a Object
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/adc61a0d-782c-43b5-9105-11e4c9dca78a)
+
+# Spaceship.Gateway.Models
+
+Represents the models that the API Recives
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/245303a8-8ac6-4d57-bddf-b37a34e2da08)
+
+# Spaceship.Gateway.Shared
+
+## Entity
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/0a03548d-58f4-4254-bd90-6c1da400032d)
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/06145c49-0acf-4e97-ab90-7a5ab30552b5)
+
+## ValueObjects
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/f57202c7-2f92-4318-9f41-e4a4f5273426)
