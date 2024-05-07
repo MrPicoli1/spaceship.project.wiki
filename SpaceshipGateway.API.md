@@ -1,4 +1,4 @@
-# Spaceship.GAteway.API
+# Spaceship.Gateway.API
 ## User
 
 * **Login**: Recives the credential for login and return a JWT Key (work in progress)
