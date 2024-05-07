@@ -123,4 +123,106 @@
 * **Reward**: Calculates and returns the Materiel that the Mission yielded
 ![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/a227e545-6677-47f8-b289-67acf0d5931d)
 
+## Profiles
 
+* **SpaceshipProfiles**: Implements the mapping betwing Models and Domain Entities
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/a7afb248-6fe9-4075-ac19-8dd6b673b423)
+
+## ValueObjects
+
+### Address
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/15e4a2b7-b318-4534-890e-5fe844775e2a)
+
+### Dificulty
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/52616238-9b7f-4653-ba37-7b77268f1145)
+### Email
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/37692f1d-1a44-45fc-9530-8e4b993229bd)
+* **IsValid**: Implements a Regex to validate the email
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/f55a6e5e-8985-42c1-b691-3351ee3fb3e4)
+
+### Login
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/c33cd9aa-e7cb-4967-8cb6-4899780a2a0d)
+
+### Material
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/15b1a717-e32f-426c-94f6-c08f9021c3d3)
+
+* **AddMaterial**: Recives the currency, cristal and metal to add to the Material
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/0be4083e-3be4-46cd-a13b-49fa6383974e)
+
+* **RemoveMaterial**: Recives the currency, cristal and metal to remove from the Material
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/d2d7a04f-d664-471b-a330-8243e8b38fd0)
+
+## Name 
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/69942fa6-cccf-4320-92a0-f423ef0ab74f)
+
+## Status
+Calculates the Repair on Entity creation
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/6dce6d24-b98d-473b-b06c-7580da0ef34a)
+
+* **Repair**: Recives a porcetage and calculates the HP replenished
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/a4e426b7-b20b-4313-a576-98d6fdfecc2a)
+
+* **TakeDamage**: Recives the amount of damage and if its grater then the CurrentHP setis the HP to 0 else tkases out of th CurrentHP
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/77169ca8-18f7-45d0-8afa-9f9d3e10e190)
+
+* **RankUp**: Adds one Rank and Damage to the Status
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/54bde3a5-9cef-4aa3-9995-19b92da2be90)
+
+# Spaceship.Gateway.Services
+##Interfaces
+* **IMissonService**
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/32f40682-6b22-4d19-aea6-81221cb806b0)
+* **ISpaceshipService**
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/70506163-9eed-445b-bd48-cc7e850866de)
+* **IUserService**
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/b63e6006-f7da-4c1e-9d10-7c8a955bbc0e)
+
+## Services
+
+### MissionService
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/6ee586a0-9942-4354-b3ec-4af5ed0df7f4)
+
+* **CreateMissionsAsync**: Gets a IEnumerable of MissionModel from a url and returns the IEnumerable
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/372be4b2-813e-45be-ad06-c264abfba324)
+
+* **StartMission**: Recives a MissionModel, Maps to the Mission Entity, gets the spaceship from the database, send the spaceship on mission, send the message to Rabbit MQ, update the Spaceship and insert the Mission into MongoDb
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/75185934-b131-4318-97e6-3c9e4c9f3abf)
+
+* **EndMission**: Recives a Mission Guid, gets the mission from MongoDb, and the respective Spaceship and User from MySQL, calculates the failchance, if it fails calculates the damege, aplies to the spaceship and updates it, els calculates the damage taken, adds the reward to the user and updates both on MySQL and retuns true
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/fbee9d84-e41a-408b-913d-be06ab9ea6b7)
+
+### SpaceshipServices
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/5220d1ea-b02c-4d71-8f37-8349c6ebbbaa)
+
+* **DeleteSpaceshipAsync**: Verifies if a Spaceship exists, if not return false, else Delete the Spaceship, updates the Spaceship on MySQL and return true
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/93eaeab6-3146-45ed-9f9c-9d44055a11e2)
+
+* **GetAllSpaceshipsAsync**: Gets all Spaceships of a User
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/c9871a2c-4ba1-4300-b0af-83019c5536eb)
+
+* **GetNewSpaceshipsAsync**: Gets a List of spaceships from a URL and returns it
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/66b67b7d-e462-4269-a501-00edefccad3d)
+
+* **PostSpaceAsync**: Recives a SpaceshipModel, finds the User, uf the user is not found retur null, else map the Model to a Spaceship Entity, if there are any Notifications return the spaceship, else, add the spaceship o the Mysql Database and returns the Spaceship
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/97846a97-62e1-4f79-8491-ba96453844a1)
+
+* **RankUp** Recives a Spaceship Id, find the spaceship and the user on the database, if the spaceship or user are null return null, rank the Spaceship up and get the necessary Material, take the Material cost from the User, if there are any notifications from the User, add then to the Spaceship and return it, else update the Databases and return the spaceship
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/a2ee8239-b54e-4315-b3a5-6148aa7e9156)
+
+* **Repair** Recives a Spaceship Guid,find the spaceship and the user on the database, if the spaceship or user are null return null,verifies if the Spaceship is at full HP, if it is, add a notification and return the Spaceship, else calculate the porcentage of the damage repairedand repairs the Spaceship, if there are any notifications from the User, add then to the Spaceship and return it, else update the Databases and return the spaceship
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/e399d993-961d-4ce5-a916-76f4ffcd5874)
+
+## UserService
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/88acacf0-3500-4441-89ee-6e89a074c1d5)
+
+* **AddUserAsync**: Recives a UserModel, Map it to User Entity, Verifies if there is a User with the same Username, if it does, add a Notification and return the User else, verifies agin if there are any Notifications, if there are, return the user, if not add the user to the MySQL Database and retirn the user
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/dfcd9dde-2e9e-4a2d-9499-bd1196861e24)
+
+* **DeleteUserAsync**: Recives a User Guid, verifies if the user exisists, if not return false, else delete the User, update the database and return true
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/267cb8b6-07d6-48c8-b558-6c8529974604)
+
+* **UpdateInfoUserAsync**: Recives a UpdateInfoModel, verifies if the user exists and if not return null, map the Name and Address and update the user information, if the User has any notifications return the user, else updathe the User on the database and return the User
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/05f08a6e-03e7-4be0-979a-61af0ac7d663)
+
+* **UpdateLoginUserAsync**: Recives a UpdateLoginModel, verifies if the user exists and if not return null, map the Login and update the User Login, if the User has any notifications return the User, else updathe the User on the database and return the User
+![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/596b109d-d8b6-4060-8b05-da663078f78b)
