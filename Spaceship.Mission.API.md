@@ -18,9 +18,9 @@
 * Generates a Mission with Random atributes based on the Dificulty
 ![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/0e31b073-0a4b-4cbb-bd23-dfb566ca59f9)
 ### Value Objects
-* DificultyModel
+* DificultyModel \n
 ![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/db3b6a68-42f6-4fd0-b0ec-9b4dedbb1cfe)
-* MaterialModel 
+* MaterialModel \n
 ![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/b1d831e5-7974-4bda-9de8-683bca57b793)
 
 # Extensions
