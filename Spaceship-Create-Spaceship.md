@@ -243,7 +243,7 @@ Calculates the Repair on Entity creation
 
 # Spaceship.Gateway.Models
 
-Represents the models that the API Recives
+* Represents the models that the API Recives
 ![image](https://github.com/MrPicoli1/spaceship.project/assets/83010918/245303a8-8ac6-4d57-bddf-b37a34e2da08)
 
 # Spaceship.Gateway.Shared
